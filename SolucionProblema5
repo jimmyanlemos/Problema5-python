@@ -1,0 +1,35 @@
+# Función donde calculamos las horas semanales
+def calcular_total_horas(recurso):
+    return sum(recurso[1:])
+
+
+# Función donde clasificamos la jornada laboral
+def clasificar_jornada(total_horas):
+    if total_horas > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+
+# Matriz con los recursos y las horas trabajadas de lunes a viernes
+recursos = [
+    ["Pepe", 8, 9, 8, 9, 8],
+    ["lucas", 7, 8, 8, 8, 7],
+    ["Daniela", 10, 9, 8, 10, 9],
+    ["Sofia", 8, 8, 8, 8, 8]
+]
+
+# Mostrarmos resultado
+print("=" * 40)
+print("REPORTE DE HORAS SEMANALES")
+print("=" * 40)
+
+for recurso in recursos:
+    nombre = recurso[0]
+    total_horas = calcular_total_horas(recurso)
+    clasificacion = clasificar_jornada(total_horas)
+
+    print(f"Recurso: {nombre}")
+    print(f"Total horas trabajadas: {total_horas}")
+    print(f"Clasificación: {clasificacion}")
+    print("-" * 40)
